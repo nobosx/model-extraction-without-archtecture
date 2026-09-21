@@ -1,0 +1,5 @@
+jax==0.4.30
+jaxlib==0.4.30
+numpy==1.25.2
+networkx==3.4.2
+scipy==1.15.2
