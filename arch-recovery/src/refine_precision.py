@@ -329,10 +329,18 @@ def improve_layer_precision(LAYER, known_T, known_A, known_B):
     # random draws — row results differ only through the row index itself.
     args = [(LAYER, known_T, known_A, known_B, row, False)
             for row in range(known_A.shape[1])]
-    if pool and pool[0] is not None and len(args) > 1:
-        out = pool[0].map(improve_row_precision, args, chunksize=1)
-    else:
+    # REFINE_SEQUENTIAL=1 forces the sequential map: on some hosts the forked
+    # pool workers deadlock when they first invoke jax.jit inside this
+    # function (concurrent XLA client init after fork). Sequential refine
+    # changes only the RNG stream (worker draws vs in-process draws), not the
+    # recovery semantics.
+    import os
+    _sequential = (not pool or pool[0] is None or len(args) == 1
+                   or os.environ.get("REFINE_SEQUENTIAL", "0") == "1")
+    if _sequential:
         out = map(improve_row_precision, args)
+    else:
+        out = pool[0].map(improve_row_precision, args, chunksize=1)
     results = list(out)
     new_A = np.array([r[0] for r in results]).T
     new_B = np.array([r[1] for r in results])

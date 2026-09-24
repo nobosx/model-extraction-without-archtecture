@@ -18,3 +18,5 @@ FE2E_POOL_WORKERS=10 python full_end_to_end_unknown_arch.py 40-50-60-10 2 --seed
 SEMI_POOL_WORKERS=10 python semi_end_to_end_unknown_arch.py 784-64-64-10 3 --seed 0
 E2E_POOL_WORKERS=10 python end_to_end_unknown_arch.py 784-64-64-10 3 --seed 1
 FE2E_POOL_WORKERS=10 python full_end_to_end_unknown_arch.py 784-64-64-10 3 --seed 0
+REFINE_SEQUENTIAL=1 SEMI_POOL_WORKERS=10 python semi_end_to_end_unknown_arch.py 784-32-1 42 --seed 0
+REFINE_SEQUENTIAL=1 E2E_POOL_WORKERS=10 python end_to_end_unknown_arch.py 784-32-1 42 --seed 0
