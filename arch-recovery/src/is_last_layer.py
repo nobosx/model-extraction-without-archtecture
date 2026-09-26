@@ -14,7 +14,7 @@ from src.ec24_local import (
 )
 
 
-TAU_IS_LAST = 0.01
+TAU_IS_LAST = 1e-5
 N_IS_LAST = 10
 MEAN_NORM_FLOOR = 1e-6
 Y_FLOOR = 1e-14

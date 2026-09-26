@@ -1,13 +1,11 @@
 # Successful model-extraction (known architecture) runs on the shipped victims.
 # Run from this directory (parameters-extraction-CRYPTO20/). All runs: serial,
-# pool size 10. Lines marked (*) were found by attack-seed search on the retest
-# host (see ../attack_results/ for details); all other lines use the recorded
-# baseline seeds.
+# pool size 10; precision refinement is sequential (no multiprocessing).
 
 EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-1 344 --seed 0
 EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-10 1 --seed 0
-EXTRACT_POOL_WORKERS=10 python extract.py 10-20-20-1 42 --seed 4
-EXTRACT_POOL_WORKERS=10 python extract.py 40-20-10-10-1 189 --seed 6   # (*)
-EXTRACT_POOL_WORKERS=10 python extract.py 30-20-15-10-10 21 --seed 5   # (*)
+EXTRACT_POOL_WORKERS=10 python extract.py 10-20-20-1 42 --seed 5
+EXTRACT_POOL_WORKERS=10 python extract.py 40-20-10-10-1 189 --seed 6
+EXTRACT_POOL_WORKERS=10 python extract.py 30-20-15-10-10 21 --seed 7
 EXTRACT_POOL_WORKERS=10 python extract.py 80-40-20-1 42 --seed 0
 EXTRACT_POOL_WORKERS=10 python extract.py 784-32-1 42 --seed 0

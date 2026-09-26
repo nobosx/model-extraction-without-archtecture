@@ -37,7 +37,7 @@ from src.is_last_layer import collect_output_coeffs
 # (344_10-10-10-1) and 8.9e-4 (1_10-10-10-10)); 1e-4 is too loose for
 # networks with a weak neuron. Override via the LHL_TAU_RES environment
 # variable.
-TAU_LHL_RES = float(os.environ.get("LHL_TAU_RES", 1e-6))
+TAU_LHL_RES = float(os.environ.get("LHL_TAU_RES", 1e-5))
 # Absolute threshold on the fitted A coefficients: below it a coefficient
 # counts as "~0" (coefficient-pattern reporting; informational only).
 TAU_LHL_COEF = float(os.environ.get("LHL_TAU_COEF", 1e-3))

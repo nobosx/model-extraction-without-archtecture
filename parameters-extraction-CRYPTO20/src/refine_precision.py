@@ -285,15 +285,13 @@ def improve_row_precision(args):
 
 
 def improve_layer_precision(LAYER, known_T, known_A, known_B):
-    # Refine rows in parallel: each row is independent. Workers are spawned
-    # with the same numpy seed, so identical rows still get identical random
-    # draws — row results differ only through the row index itself.
+    # Refine rows sequentially (user-directed change): forked pool workers
+    # can deadlock when they first invoke jax inside this function. Sequential
+    # refine changes only the RNG stream (in-process draws vs worker draws),
+    # not the recovery semantics.
     args = [(LAYER, known_T, known_A, known_B, row, False)
             for row in range(neuron_count[LAYER+1])]
-    if pool and pool[0] is not None and len(args) > 1:
-        out = pool[0].map(improve_row_precision, args, chunksize=1)
-    else:
-        out = map(improve_row_precision, args)
+    out = map(improve_row_precision, args)
     results = list(out)
     new_A = np.array([r[0] for r in results]).T
     new_B = np.array([r[1] for r in results])

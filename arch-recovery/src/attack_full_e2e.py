@@ -31,7 +31,7 @@ from src.attack_unknown_arch import (
 )
 
 
-TAU_ZERO_ROW = 1e-4
+TAU_ZERO_ROW = 1e-5
 N_NEXT_PROBE = 200
 # 0 = probe every d'. >0 skips next-layer probe for smaller d' (debug only).
 DEBUG_PROBE_FROM_D = 0

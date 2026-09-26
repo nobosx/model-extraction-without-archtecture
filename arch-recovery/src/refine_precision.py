@@ -323,24 +323,13 @@ def improve_row_precision(args):
 
 
 def improve_layer_precision(LAYER, known_T, known_A, known_B):
-    # Refine rows in parallel: each row is independent, and at large d0 (e.g.
-    # MNIST 784) the sequential map is the dominant attack cost. Workers are
-    # spawned with the same numpy seed, so identical rows still get identical
-    # random draws — row results differ only through the row index itself.
+    # Refine rows sequentially: forked pool workers can deadlock when they
+    # first invoke jax.jit inside this function (concurrent XLA client init
+    # after fork). Sequential refine changes only the RNG stream (in-process
+    # draws vs worker draws), not the recovery semantics.
     args = [(LAYER, known_T, known_A, known_B, row, False)
             for row in range(known_A.shape[1])]
-    # REFINE_SEQUENTIAL=1 forces the sequential map: on some hosts the forked
-    # pool workers deadlock when they first invoke jax.jit inside this
-    # function (concurrent XLA client init after fork). Sequential refine
-    # changes only the RNG stream (worker draws vs in-process draws), not the
-    # recovery semantics.
-    import os
-    _sequential = (not pool or pool[0] is None or len(args) == 1
-                   or os.environ.get("REFINE_SEQUENTIAL", "0") == "1")
-    if _sequential:
-        out = map(improve_row_precision, args)
-    else:
-        out = pool[0].map(improve_row_precision, args, chunksize=1)
+    out = map(improve_row_precision, args)
     results = list(out)
     new_A = np.array([r[0] for r in results]).T
     new_B = np.array([r[1] for r in results])
