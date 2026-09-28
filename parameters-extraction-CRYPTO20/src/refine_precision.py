@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
+import time
+
 import numpy as np
 
 import jax
@@ -22,6 +25,10 @@ from src.global_vars import *
 import src.global_vars as gvars
 from src.utils import matmul, which_is_zero
 from src.find_witnesses import do_better_sweep
+
+# Wall-clock budget for one get_more_points collection (seconds); see the
+# matching comment in the arch-recovery copy of this file.
+GATHER_BUDGET = float(os.environ.get("REFINE_GATHER_BUDGET", 300))
 
 def trim(hidden_layer, out, num_good):
     """
@@ -108,7 +115,13 @@ def improve_row_precision(args):
         # BUGFIX (off-by-one): callers subsample NUM+2 points from the returned
         # list with replace=False, so collecting only NUM+1 used to crash when
         # the batch landed short. Collect until we have at least NUM+2.
+        _gather_deadline = time.time() + GATHER_BUDGET
         while len(critical_points) < NUM + 2:
+            if time.time() > _gather_deadline:
+                raise RuntimeError(
+                    "get_more_points: exceeded %.0fs budget (collected %d/%d"
+                    " critical points); victim/seed is pathological for "
+                    "refinement, aborting" % (GATHER_BUDGET, len(critical_points), NUM + 2))
             print("On this iteration I have ", len(critical_points), "critical points on the plane")
             points = np.random.normal(0, 1e3, size=(100,DIM,))
             

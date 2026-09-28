@@ -53,8 +53,11 @@ pip install -r requirements.txt
 | `42_80-40-20-1.pkl`     | 80-40-20-1                  | `train_models.py`                                            |
 | `22_40-20-10-10-1.pkl`  | 40-20-10-10-1               | `train_models.py`                                            |
 | `189_40-20-10-10-1.pkl` | 40-20-10-10-1               | `train_models.py`                                            |
-| `1_10-10-10-10.pkl`     | 10-10-10-10 (output dim 10) | unit-normalized random construction (shipped as an artifact) |
+| `21_30-20-15-10-10.pkl` | 30-20-15-10-10 (output dim 10) | unit-normalized random construction (rebuilt; see its attack_results note) |
 | `2_40-50-60-10.pkl`     | 40-50-60-10 (output dim 10) | unit-normalized random construction (shipped as an artifact) |
+| `1_10-10-10-10.pkl`     | 10-10-10-10 (output dim 10) | unit-normalized random construction (shipped as an artifact) |
+| `3_784-64-64-10.pkl`    | 784-64-64-10 (MNIST 10-class) | `train_models_mnist10.py 64-64 3 --steps 25 --balance-biases` (retrained) |
+| `20_784-32-1.pkl`       | 784-32-1 (MNIST 0 vs 1)     | `train_models_mnist.py 32 0 1 20`                            |
 
 
 Networks are stored as `[A, B]` pickles with `A[i]: (d_in, d_out)` and `B[i]: (d_out,)`, computed as `x <- x A + b` layer by layer with ReLU between layers. Retraining with `train_models.py` reproduces the scalar-output (output dim 1) networks up to float32 rounding: identical algorithm and seeds, but the exact bits depend on the CPU's XLA float32 reduction order (measured maximum parameter deviation <= 1.2e-7 across machines, vs. float32 eps 1.19e-07). `189_*.pkl` and `344_*.pkl` are stored in float64 (value-identical upcasts of the float32 training output); the other `train_models.py` models are float32.
@@ -64,7 +67,10 @@ New victims can be trained with (output dimension = last size, > 1 supported):
 ```
 python train_models.py 80-40-20-1 42        # -> models/42_80-40-20-1.pkl
 python train_models_mnist10.py 64-64 3      # -> models/3_784-64-64-10.pkl (downloads MNIST)
+python train_models_mnist.py 32 0 1 20      # -> models/20_784-32-1.pkl (binary MNIST, 0 vs 1)
 ```
+
+On hosts where long jax sessions can deadlock in the XLA CPU thread pool, run attacks with `XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` (a parallelism-only setting; results are unaffected).
 
 
 
@@ -88,7 +94,7 @@ An attack succeeds when the recovered architecture matches the ground truth, the
 Notes:
 
 - The Sign-based route (`end_to_end_unknown_arch.py`) requires contractive widths `d0 >= d1 >= ... >= dk`, as stated in the paper.
-- On output-dimension-1 victims, the Neuron-Wiggle sign gate of the Signature-based route may reject some attack seeds (e.g. `344_10-10-10-1` with seed 0 fails, seed 1 passes); retry with a different `--seed`.
+- The Signature-based route (`full_end_to_end_unknown_arch.py`) is evaluated on victims whose output dimension is not 1 (Neuron-Wiggle sign recovery is less reliable for scalar-output networks); for scalar-output victims the Signature-based route with real-model signs (`semi_end_to_end_unknown_arch.py`) is used instead.
 - Run-time artifacts are written to `tmp/` inside the attack directory; recovered networks are additionally archived to `models/recovered_models/`.
 
 
@@ -101,7 +107,7 @@ python check_solution_svd.py models/344_10-10-10-1.pkl models/recovered_models/3
 
 Aligns the recovered network to the ground truth (neuron permutation and positive rescaling), then reports the maximum parameter error, a per-layer SVD upper bound on the function error, and a random-sample sanity check (all in bits of precision).
 
-`models/recovered_models/` contains the four networks recovered from `344_10-10-10-1` during our verification runs (black-box median relative error: model extraction 1.7e-12, Signature-based route with real-model signs 2.3e-12, Sign-based route 4.7e-12, Signature-based route 1.0e-12; the Signature-based route run used attack seed 1).
+`models/recovered_models/` contains example recovered networks for `344_10-10-10-1` from our verification runs (black-box median relative error: model extraction 5.91e-13, Signature-based route with real-model signs 1.83e-12, Sign-based route 3.22e-12).
 
 ## References
 

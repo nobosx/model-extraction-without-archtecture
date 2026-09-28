@@ -8,4 +8,4 @@ EXTRACT_POOL_WORKERS=10 python extract.py 10-20-20-1 42 --seed 5
 EXTRACT_POOL_WORKERS=10 python extract.py 40-20-10-10-1 189 --seed 6
 EXTRACT_POOL_WORKERS=10 python extract.py 30-20-15-10-10 21 --seed 7
 EXTRACT_POOL_WORKERS=10 python extract.py 80-40-20-1 42 --seed 0
-EXTRACT_POOL_WORKERS=10 python extract.py 784-32-1 42 --seed 0
+EXTRACT_POOL_WORKERS=10 python extract.py 784-32-1 20 --seed 0
