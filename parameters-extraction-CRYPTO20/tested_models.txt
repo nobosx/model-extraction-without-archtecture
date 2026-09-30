@@ -1,7 +1,4 @@
-# Successful model-extraction (known architecture) runs on the shipped victims.
-# Run from this directory (parameters-extraction-CRYPTO20/). All runs: serial,
-# pool size 10; precision refinement is sequential (no multiprocessing).
-
+# Successful runs (from this directory; serial, pool size 10, sequential refinement).
 EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-1 344 --seed 0
 EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-10 1 --seed 0
 EXTRACT_POOL_WORKERS=10 python extract.py 10-20-20-1 42 --seed 5

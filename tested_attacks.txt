@@ -1,6 +1,4 @@
-# Attacks re-tested successfully in this artifact (run from the repository root; serial, pool size 10).
-# Environment: conda env `net_extraction` (python 3.10.16, requirements.txt).
-# All decision thresholds unified at 1e-5 (tau_rho, tau_m, tau_c, tau_res); precision refinement is sequential in all attacks.
+# Attacks re-tested successfully (run from the repository root; serial, pool size 10, thresholds 1e-5, sequential refinement).
 
 (cd parameters-extraction-CRYPTO20 && EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-1 344 --seed 0)
 (cd arch-recovery && SEMI_POOL_WORKERS=10 python semi_end_to_end_unknown_arch.py 10-10-10-1 344 --seed 0)
