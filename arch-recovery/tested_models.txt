@@ -1,4 +1,4 @@
-# Successful runs (from this directory; serial, pool size 10, cold start, thresholds 1e-5).
+# Successful runs (from this directory; serial, pool size 10).
 SEMI_POOL_WORKERS=10 python semi_end_to_end_unknown_arch.py 10-10-10-1 344 --seed 0
 E2E_POOL_WORKERS=10 python end_to_end_unknown_arch.py 10-10-10-1 344 --seed 0
 FE2E_POOL_WORKERS=10 python full_end_to_end_unknown_arch.py 10-10-10-10 1 --seed 0

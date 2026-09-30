@@ -1,4 +1,4 @@
-# Attacks re-tested successfully (run from the repository root; serial, pool size 10, thresholds 1e-5, sequential refinement).
+# Attacks re-tested successfully (run from the repository root; serial, pool size 10).
 
 (cd parameters-extraction-CRYPTO20 && EXTRACT_POOL_WORKERS=10 python extract.py 10-10-10-1 344 --seed 0)
 (cd arch-recovery && SEMI_POOL_WORKERS=10 python semi_end_to_end_unknown_arch.py 10-10-10-1 344 --seed 0)
