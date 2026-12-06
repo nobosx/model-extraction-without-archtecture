@@ -23,6 +23,7 @@ models/                          Ground-truth victim networks ([A, B] pickles)
 models/recovered_models/         Networks recovered by the attacks (suffix per attack)
 arch-recovery/                   Architecture recovery (unknown architecture)
 parameters-extraction-CRYPTO20/  Model extraction with known architecture (CRYPTO'20)
+extensions/                      Additional experiments (deeper networks, width-search speedup, persistent-neuron PoC)
 ```
 
 ## Requirements
@@ -85,6 +86,22 @@ python check_solution_svd.py models/344_10-10-10-1.pkl models/recovered_models/3
 
 Aligns the recovered network to the ground truth (neuron permutation and positive rescaling) and reports the maximum parameter error, a per-layer SVD upper bound on the function error, and a random-sample sanity check (in bits).
 
+## Extensions
+
+Additional standalone and patch-based experiments (leaving the baseline files above unchanged) live in [`extensions/`](extensions/README.md):
+
+| Extension | Directory | Summary |
+|---|---|---|
+| **Deeper networks (4–6 hidden layers)** | [`extensions/deeper-networks/`](extensions/deeper-networks/README.md) | Precision upgrades from [3] (Sec. 3.3) + 6 balanced-bias 4–6 hidden-layer victims (8 end-to-end attacks) |
+| **Accelerated width search** | [`extensions/accelerated-width-search/`](extensions/accelerated-width-search/README.md) | `SEARCH_MODE=linear\|accel` starting from cluster counts with binary search and multi-zero-suffix deduction |
+| **Persistent-neuron prototype** | [`extensions/persistent-neurons/`](extensions/persistent-neurons/README.md) | Detection test on both routes + raw-output cross-layer extraction prototype adapting [4] (Sec. 5) |
+
 ## References
 
 [1] Nicholas Carlini, Matthew Jagielski, and Ilya Mironov. *Cryptanalytic Extraction of Neural Network Models and Secrets.* Advances in Cryptology – CRYPTO 2020, LNCS 12172, pp. 189–221, Springer, 2020. DOI: [10.1007/978-3-030-56852-4_13](https://doi.org/10.1007/978-3-030-56852-4_13). Public implementation: [google-research/cryptanalytic-model-extraction](https://github.com/google-research/cryptanalytic-model-extraction).
+
+[2] Isaac A. Canales-Martínez, Jorge Chávez-Saab, Anna Hambitzer, Francisco Rodríguez-Henríquez, Nitin Satpute, and Adi Shamir. *Polynomial Time Cryptanalytic Extraction of Neural Network Models.* Advances in Cryptology – EUROCRYPT 2024, LNCS 14653, pp. 3–33, Springer, 2024.
+
+[3] Han Liu, Adrien Siproudhis, Sébastien Experton, Paul Lorenz, Christina Boura, and Thomas Peyrin. *Navigating the Deep: End-to-End Extraction on Deep Neural Networks.* Advances in Cryptology – EUROCRYPT 2026, LNCS 16546, pp. 482–512, Springer, 2026.
+
+[4] Akinori Ito, Takayuki Miura, and Yosuke Todo. *Is the Hard-Label Cryptanalytic Model Extraction Really Polynomial?* Advances in Cryptology – CRYPTO 2026, LNCS 16806, pp. 67–98, Springer, 2026.
